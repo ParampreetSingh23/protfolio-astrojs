@@ -1,13 +1,13 @@
 ---
 layout: ../../layouts/ProjectLayout.astro
-slug: drip
+slug: arena
 title: Full-Stack Coding Assessment Platform
-description: DRIP is a coding-assessment platform built by Parampreet Singh at Rabbitt AI with isolated browser IDE sessions on AWS ECS, WebSocket proxying, automated grading and OpenAI-powered feedback.
+description: Project Arena is a private coding-assessment platform built by Parampreet Singh at Rabbitt AI with isolated browser IDE sessions on AWS ECS, WebSocket proxying, automated grading and OpenAI-powered feedback.
 ---
 
-## What is DRIP?
+## What is Project Arena?
 
-DRIP is a full-stack coding-assessment platform Parampreet Singh engineered at Rabbitt AI. Users launch an isolated, browser-based IDE session, run test suites and submit solutions. They then receive automated grading with AI-assisted feedback from the OpenAI API. Each session runs in its own Docker container on AWS ECS. A session-orchestration service provisions the right container for the workload: Python/ML, cloud, or React/Node. It tracks every session and attempt in MongoDB. The browser talks to the container-hosted code-server through a WebSocket proxy layer. The rest of the platform is built with Node.js, Express.js, Mongoose, a Next.js App Router frontend in TypeScript, Zustand and Amazon S3.
+Project Arena (codename; the product name is withheld) is a full-stack coding-assessment platform Parampreet Singh engineered at Rabbitt AI. Users launch an isolated, browser-based IDE session, run test suites and submit solutions. They then receive automated grading with AI-assisted feedback from the OpenAI API. Each session runs in its own Docker container on AWS ECS. A session-orchestration service provisions the right container for the workload: Python/ML, cloud, or React/Node. It tracks every session and attempt in MongoDB. The browser talks to the container-hosted code-server through a WebSocket proxy layer. The rest of the platform is built with Node.js, Express.js, Mongoose, a Next.js App Router frontend in TypeScript, Zustand and Amazon S3.
 
 ## How are sessions orchestrated?
 

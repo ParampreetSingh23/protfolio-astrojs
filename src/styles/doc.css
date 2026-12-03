@@ -11,6 +11,8 @@ body { background: #0f0f0e; color: var(--os-text); line-height: 1.65; }
 h1 { margin: 10px 0 12px; font-size: clamp(36px, 7vw, 56px); line-height: 1.05; font-weight: 600; letter-spacing: -.02em; }
 .lead { font-size: 19px; color: #d6d4cc; margin: 0 0 12px; }
 .byline { font: 12px var(--font-mono); color: var(--os-muted); margin: 0 0 20px; }
+.private { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 0 0 28px; padding: 12px 14px; border: 1px dashed var(--os-border); border-radius: 10px; background: #171715; font-size: 14px; color: var(--os-muted); }
+.private span { font: 11px/1.4 var(--font-mono); letter-spacing: .08em; color: var(--os-accent); }
 .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 28px; }
 .btn { padding: 8px 14px; border: 1px solid var(--os-border); border-radius: 8px; background: rgba(255,255,255,.06); font-size: 14px; font-weight: 500; }
 .btn:hover { background: rgba(255,255,255,.13); }

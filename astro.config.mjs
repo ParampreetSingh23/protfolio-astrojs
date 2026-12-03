@@ -7,6 +7,8 @@ import mdx from '@astrojs/mdx';
 export default defineConfig({
   site: 'https://portfolio.parampreetsingh.dev',
   integrations: [mdx()],
+  // Old project URLs (renamed to codenames for privacy) keep working.
+  redirects: { '/projects/drip': '/projects/arena/', '/projects/tally': '/projects/ledger/', '/projects/cloudwatcher': '/projects/beacon/' },
   devToolbar: { enabled: false }, // overlaps the OS dock
 
   adapter: cloudflare({ imageService: 'compile' })

@@ -17,9 +17,8 @@ interface Script { src: string; run(args: string[]): TerminalResult; }
 const scripts: Record<string, Script> = {
   'github.sh': { src: `xdg-open ${person.github}`, run: () => ({ text: `Launching browser → ${person.github.replace('https://', '')}`, action: { type: 'browser', url: person.github } }) },
   'linkedin.sh': { src: `xdg-open ${person.linkedin}`, run: () => ({ text: `Launching browser → ${person.linkedin.replace('https://', '')}`, action: { type: 'browser', url: person.linkedin } }) },
-  'resume.sh': { src: 'xdg-open ./resume.pdf', run: () => ({ text: 'Opening resume.pdf in browser…', action: { type: 'browser', url: '/resume.pdf' } }) },
   'projects.sh': { src: 'name="$1"\n[ -z "$name" ] && ls projects || cat "projects/$name.md"', run: ([name]) => {
-    if (!name) return { text: `Projects (${projects.length}):\n\n${projectList()}\n\nRun ./projects.sh <name> for details, e.g. ./projects.sh drip` };
+    if (!name) return { text: `Projects (${projects.length}):\n\n${projectList()}\n\nRun ./projects.sh <name> for details, e.g. ./projects.sh arena` };
     const p = projects.find(x => x.slug === name.toLowerCase().replace(/\.md$/, ''));
     if (!p) return { text: `projects.sh: no project named "${name.slice(0, 40)}"\n\n${projectList()}` };
     return { text: projectDoc(p), action: { type: 'project', slug: p.slug } };
@@ -40,14 +39,13 @@ const files: Record<string, string> = {
     `Education: ${education.degree}, ${education.school}, CGPA ${education.cgpa}`, '',
     'Try running the .sh files on the desktop, or type `help` in the terminal.',
   ].join('\n'),
-  [`${DESKTOP}/resume.pdf`]: '%PDF-1.4 (binary) — use: open resume.pdf',
   ...Object.fromEntries(Object.entries(scripts).map(([n, s]) => [`${DESKTOP}/${n}`, `#!/usr/bin/env bash\n${s.src}`])),
   ...Object.fromEntries(projects.map(p => [`${PROJECTS}/${p.slug}.md`, projectDoc(p)])),
 };
 
 const dirs: Record<string, string[]> = {
   [HOME]: ['Desktop'],
-  [DESKTOP]: ['about.txt', 'resume.pdf', 'projects', ...Object.keys(scripts)],
+  [DESKTOP]: ['about.txt', 'projects', ...Object.keys(scripts)],
   [PROJECTS]: projects.map(p => `${p.slug}.md`),
 };
 

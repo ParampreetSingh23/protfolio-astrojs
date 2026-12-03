@@ -15,7 +15,6 @@ ${projects.map(p => `- [${p.name}](${person.site}/projects/${p.slug}/): ${p.desc
 ## Profile
 
 - [Portfolio home](${person.site}/): summary, projects, skills and contact
-- [Resume (PDF)](${person.site}/resume.pdf)
 - [GitHub](${person.github})
 - [LinkedIn](${person.linkedin})
 - Email: ${person.email}

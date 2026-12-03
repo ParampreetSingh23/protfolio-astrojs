@@ -40,6 +40,7 @@ const plated = ['aws', 'nextjs-icon', 'prisma', 'express', 'github-icon'];
     <h1>{project.name}</h1>
     <p class="lead">{frontmatter.description}</p>
     <p class="byline">By <a href="/" rel="author">{person.name}</a> · Updated <time datetime={updated}>{new Date(updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</time></p>
+    {project.private && <p class="private" role="note"><span>🔒 PRIVATE</span>Built under NDA. The real project and client names are withheld, and there is no public demo or source code.</p>}
     {(project.live || project.repo) && <p class="links">
       {project.live && <a class="btn primary" href={project.live} rel="noopener">Live demo ↗</a>}
       {project.repo && <a class="btn" href={project.repo} rel="noopener">Source code ↗</a>}

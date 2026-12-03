@@ -17,22 +17,22 @@ export const education = { degree: 'B.Tech, Computer Science', school: 'Chitkara
 
 export const experience = { role: 'Software Developer Intern', company: 'Rabbitt AI', period: 'April 2026 — Present' };
 
-export interface Project { slug: string; name: string; type: string; context: string; description: string; stack: string[]; points: string[]; flow: string[]; live?: string; repo?: string; }
+export interface Project { slug: string; name: string; private?: boolean; type: string; context: string; description: string; stack: string[]; points: string[]; flow: string[]; live?: string; repo?: string; }
 export const projects: Project[] = [
-  { slug: 'tally', flow: ['Invoice APIs · bank · Excel', 'Ingest + normalise', 'Reconcile 1:1', 'Exception review', 'Tally XML vouchers', 'Batch post · 13k'], name: 'Tally Reconciliation', type: 'ACCOUNTING AUTOMATION', context: 'RABBITT AI / CLIENT PROJECT', description: 'Reconciliation and TallyPrime posting platform delivered end to end for 45+ accounting users.', stack: ['Next.js', 'React', 'Node.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Docker', 'Nginx', 'AWS EC2'], points: [
+  { slug: 'ledger', private: true, flow: ['Invoice APIs · bank · Excel', 'Ingest + normalise', 'Reconcile 1:1', 'Exception review', 'ERP XML vouchers', 'Batch post · 13k'], name: 'Project Ledger', type: 'ACCOUNTING AUTOMATION', context: 'RABBITT AI / PRIVATE CLIENT PROJECT', description: 'Reconciliation and ERP voucher-posting platform delivered end to end for 45+ accounting users.', stack: ['Next.js', 'React', 'Node.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Docker', 'Nginx', 'AWS EC2'], points: [
     'Owned it end to end: requirements, client calls, demos, technical design, delivery.',
     'Next.js frontend, Node.js REST backend, separate BullMQ worker; Redis + PostgreSQL on RDS, Docker Compose behind Nginx on EC2.',
     'Ingestion from seven invoice APIs, payment-gateway/bank reports and email/Excel imports with configurable mappings and dedup.',
     'Strict one-to-one reconciliation engine with an exception-review workflow.',
-    'Fault-tolerant batch posting of up to 13,000 TallyPrime vouchers: idempotency keys, verify-before-retry, resumable state, audit logs.',
+    'Fault-tolerant batch posting of up to 13,000 ERP vouchers: idempotency keys, verify-before-retry, resumable state, audit logs.',
   ] },
-  { slug: 'drip', flow: ['Browser IDE', 'WebSocket proxy', 'Session orchestrator', 'Docker on ECS', 'Grading + AI feedback'], name: 'DRIP', type: 'CODING ASSESSMENT PLATFORM', context: 'RABBITT AI / FULL STACK', description: 'Browser-based IDE sessions in isolated containers with automated grading and AI feedback.', stack: ['Node.js', 'Express', 'Next.js', 'React', 'TypeScript', 'MongoDB', 'WebSockets', 'Docker', 'AWS ECS', 'S3', 'OpenAI API', 'Zustand'], points: [
+  { slug: 'arena', private: true, flow: ['Browser IDE', 'WebSocket proxy', 'Session orchestrator', 'Docker on ECS', 'Grading + AI feedback'], name: 'Project Arena', type: 'CODING ASSESSMENT PLATFORM', context: 'RABBITT AI / PRIVATE PROJECT', description: 'Browser-based IDE sessions in isolated containers with automated grading and AI feedback.', stack: ['Node.js', 'Express', 'Next.js', 'React', 'TypeScript', 'MongoDB', 'WebSockets', 'Docker', 'AWS ECS', 'S3', 'OpenAI API', 'Zustand'], points: [
     'Users launch isolated IDE sessions, run test suites and get automated grading with AI-assisted feedback.',
     'Session orchestration provisioning per-user Docker containers on AWS ECS.',
     'WebSocket proxy routing traffic between the browser and container-hosted code-server.',
     'Express + Mongoose APIs with JWT auth and RBAC; S3 presigned URLs for file delivery.',
   ] },
-  { slug: 'cloudwatcher', flow: ['CloudWatch metrics', 'Threshold rules', 'SNS alerts', 'Terraform modules'], name: 'CloudWatcher', type: 'CLOUD OBSERVABILITY', context: 'RABBITT AI / PRODUCTION WORK', description: 'CloudWatch metrics, threshold rules and SNS alerts, provisioned with reusable Terraform modules.', stack: ['Node.js', 'Python', 'AWS CloudWatch', 'SNS', 'IAM', 'Terraform'], points: [
+  { slug: 'beacon', private: true, flow: ['CloudWatch metrics', 'Threshold rules', 'SNS alerts', 'Terraform modules'], name: 'Project Beacon', type: 'CLOUD OBSERVABILITY', context: 'RABBITT AI / PRIVATE PROJECT', description: 'CloudWatch metrics, threshold rules and SNS alerts, provisioned with reusable Terraform modules.', stack: ['Node.js', 'Python', 'AWS CloudWatch', 'SNS', 'IAM', 'Terraform'], points: [
     'Node.js and Python services pull CloudWatch metrics, evaluate thresholds and publish SNS alerts.',
     'Reusable Terraform modules for alarms, SNS topics and IAM roles, shipped through PR reviews.',
   ] },

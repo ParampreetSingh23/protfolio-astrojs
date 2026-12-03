@@ -29,5 +29,4 @@ ${skillGroups.map(g => `- ${g.name}: ${g.items}`).join('\n')}
 - Email: ${person.email}
 - GitHub: ${person.github}
 - LinkedIn: ${person.linkedin}
-- Resume: ${person.site}/resume.pdf
 `, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
