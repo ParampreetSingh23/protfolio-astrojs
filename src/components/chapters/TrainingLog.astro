@@ -1,0 +1,60 @@
+---
+import { ArrowUpRight, Award, Check, GitCommitHorizontal, GraduationCap } from 'lucide-static';
+import { certifications, education, person } from '../../data/portfolio';
+import Sticker from '../manga/Sticker.astro';
+const raw = `https://raw.githubusercontent.com/${person.githubUser}/${person.githubUser}/main/assets/manga`;
+const initials = (issuer: string) => issuer === issuer.toUpperCase()
+  ? issuer
+  : issuer.split(/\s+/).map(word => word[0]).join('').slice(0, 3);
+---
+<section class="spread paper-grain" id="log" data-chapter="Log" aria-labelledby="log-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="chap-head log-head" data-reveal>
+      <span class="chap-no">Chapter 05</span>
+      <h2 id="log-h">Training <em>log</em></h2>
+      <p>The snake scores a point for each day I contribute on GitHub.</p>
+      <div class="log-cheer" aria-hidden="true">
+        <span class="bubble" style="--tail-x:72%">One more<br />commit!</span>
+        <Sticker name="chibi-celebrate" class="celebrate" width={340} />
+      </div>
+    </div>
+    <div class="log-grid">
+      <a class="panel shadow activity" href={`${person.github}?tab=overview`} rel="noopener" data-reveal="left">
+        <div class="log-bar">
+          <span aria-hidden="true" set:html={GitCommitHorizontal} />
+          <h3>GitHub activity</h3>
+          <span class="log-link">Past year <Fragment set:html={ArrowUpRight.replace('<svg', '<svg aria-hidden="true"')} /></span>
+        </div>
+        <picture>
+          <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset={`${raw}/activity-mobile.svg#still`} />
+          <source media="(prefers-reduced-motion: reduce)" srcset={`${raw}/activity.svg#still`} />
+          <source media="(max-width: 600px)" srcset={`${raw}/activity-mobile.svg`} />
+          <img src={`${raw}/activity.svg`} alt="GitHub activity over the past year, drawn as a snake that scores a point for each active day, with total contributions and streaks." loading="lazy" width="1200" height="392" />
+        </picture>
+      </a>
+      <div class="edu panel shadow" data-reveal="left">
+        <div>
+          <h3><span aria-hidden="true" set:html={GraduationCap} /> Education</h3>
+          <b>{education.degree}</b>
+          <p>{education.school.split(',')[0]}<span>Expected 2027</span></p>
+        </div>
+        <div class="grade"><span>CGPA</span><strong>{education.cgpa}</strong></div>
+      </div>
+      <div class="credentials panel shadow" data-reveal="right">
+        <div class="log-bar">
+          <span aria-hidden="true" set:html={Award} />
+          <h3>Certifications</h3>
+          <span class="log-total" aria-hidden="true">{String(certifications.length).padStart(2, '0')}</span>
+        </div>
+        <ul class="badges">
+          {certifications.map((c, i) => (
+            <li class="badge" style={`--d:${i}`}>
+              <i aria-hidden="true">{initials(c.issuer)}<span set:html={Check} /></i>
+              <div><b>{c.name}</b><span>{c.issuer}</span></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

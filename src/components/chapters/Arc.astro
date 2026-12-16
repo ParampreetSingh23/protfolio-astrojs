@@ -1,0 +1,43 @@
+---
+import { experience, projects } from '../../data/portfolio';
+import { ArrowUpRight } from 'lucide-static';
+const cases = projects.filter(p => p.private);
+const stats = [
+  { n: 45, suffix: '+', label: 'accounting users served' },
+  { n: 7, suffix: '', label: 'invoice APIs ingested' },
+  { n: 13000, suffix: '', label: 'vouchers in one batch, at most' },
+];
+---
+<section class="spread dark" id="arc" data-chapter="Arc" aria-labelledby="arc-h">
+  <div class="wrap">
+    <div class="arc-top">
+      <div class="chap-head" data-reveal style="margin:0">
+        <span class="chap-no">Chapter 02</span>
+        <h2 id="arc-h">The {experience.company} <em>arc</em></h2>
+        <p>Client and company systems built as a {experience.role.toLowerCase()}. They're under NDA, so they appear here as case files with codenames.</p>
+      </div>
+      <div class="role-card" data-reveal="right">
+        <b>{experience.role}</b>
+        <span>{experience.company} · {experience.period}</span>
+      </div>
+    </div>
+
+    <div class="stats" data-reveal>
+      {stats.map(s => <div class="stat"><b data-count={s.n} data-suffix={s.suffix}>{s.n.toLocaleString('en-US')}{s.suffix}</b><span>{s.label}</span></div>)}
+    </div>
+
+    <div class="cases">
+      {cases.map((p, i) => (
+        <article class="case" data-reveal style={`--d:${i}`}>
+          <span class="kind">CASE FILE 0{i + 1} · {p.type}</span>
+          <h3>{p.name.replace('Project ', '')}</h3>
+          <span class="stamp" aria-hidden="true">NDA</span>
+          <p class="redacted">{p.description}</p>
+          <ul class="chips" aria-label="Stack">{p.stack.slice(0, 5).map(t => <li>{t}</li>)}</ul>
+          <p style="margin:16px 0 0"><a class="more" href={`/projects/${p.slug}/`}>Open the file <Fragment set:html={ArrowUpRight.replace('<svg', '<svg width="16" height="16" aria-hidden="true"')} /></a></p>
+        </article>
+      ))}
+    </div>
+    <p class="nda-note">🔒 Real project and client names are withheld. There is no public demo or source code for these.</p>
+  </div>
+</section>

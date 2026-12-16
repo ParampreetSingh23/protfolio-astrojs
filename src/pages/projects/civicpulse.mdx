@@ -1,0 +1,22 @@
+---
+layout: ../../layouts/ProjectLayout.astro
+slug: civicpulse
+title: Civic Issue Reporting Platform
+description: CivicPulse is a team-built civic issue reporting platform for Indian cities. Parampreet Singh built the email alerts that tell city staff when a job is assigned to them.
+---
+
+## What is CivicPulse?
+
+CivicPulse is a municipal issue-reporting platform for Indian cities, built by a team. A citizen sends a photo and a location from their phone, such as a pothole, an overflowing bin, a dark streetlight or a blocked drain. A vision model suggests the category and links the report to an existing issue if the same problem was already reported. Staff triage from a map and a work queue, work against per-category SLA timers, and close the issue with photo evidence that the citizen confirms. The citizen flow is available in English and Hindi.
+
+## What did I build?
+
+> I built the assignment email alerts.
+
+When an issue is assigned, the staff member gets an email ("Issue … assigned to you") that sends them to their field work to accept it and get started, so jobs don't sit unnoticed in the queue. Like the rest of the app, the email is available in English and Hindi.
+
+## Stack
+
+The backend is **FastAPI** on **PostgreSQL with PostGIS** for location queries, and the frontend is **Next.js**.
+
+The source is on [GitHub](https://github.com/kunal-arora-1411/civic-pulse).

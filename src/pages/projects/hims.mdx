@@ -1,0 +1,27 @@
+---
+layout: ../../layouts/ProjectLayout.astro
+slug: hims
+title: Hospital Information Management System
+description: HIMS is a hospital information management demo by Parampreet Singh that follows one patient from registration and check-in to admission, billing and discharge, built with Next.js, Prisma and PostgreSQL.
+---
+
+## What is HIMS?
+
+HIMS is a hospital information management demo for a single fictional facility. It follows one patient through the whole visit: **register, book an appointment, check in, consult, admit to a bed, bill and discharge**. It uses demo records only and has no clinical use.
+
+## Who uses it?
+
+There are three roles, each with its own view:
+
+- **Admin** runs the whole journey and manages doctors, beds and rates.
+- **Reception** registers patients, books and checks them in, admits them and collects payments, without access to clinical summaries.
+- **Doctor** opens assigned visits and stays, completes consultations and drafts discharge summaries.
+
+## How do beds and bills work?
+
+- A ward board shows which beds are occupied, available or offline.
+- Each stay opens a bill. Bed days and consultations are added as line items and payments are recorded against the total.
+- Discharge is blocked while a balance is open. Once it is settled and discharge is confirmed, the bed becomes available again.
+- The dashboard shows today's queue, beds occupied, active admissions and pending dues, and each card opens its report.
+
+Try the [live demo](https://hims-parampreet-demo.vercel.app/login) or read the [source on GitHub](https://github.com/ParampreetSingh23/HospitalInformationManagementSystem).

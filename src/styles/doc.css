@@ -1,0 +1,41 @@
+/* Project case studies, styled as manga chapters (uses tokens from manga.css). */
+.doc-bar { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 10px clamp(16px, 5vw, 72px); background: var(--ink); color: var(--paper); font: 700 13px var(--font-mono); letter-spacing: .04em; text-transform: uppercase; }
+.doc-bar .mark b { width: 32px; height: 32px; font-size: 13px; }
+.doc-bar a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.doc-splash { position: relative; padding: clamp(40px, 6vw, 80px) clamp(16px, 5vw, 72px); background: var(--ink); color: var(--paper); overflow: clip; }
+.doc-splash::before { content: ''; position: absolute; right: -10%; top: -20%; width: 55%; height: 140%; transform: skewX(-13deg); background-image: radial-gradient(circle, #fff 1.5px, transparent 1.7px); background-size: 6px 6px; opacity: .14; }
+.doc-splash-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+.crumbs { font: 600 12px var(--font-mono); color: #a9a9a9; margin-bottom: 22px; }
+.crumbs a:hover { color: #fff; }
+.doc-splash h1 { margin: 16px 0 12px; font: 900 clamp(48px, 8vw, 104px)/.9 var(--font-display); letter-spacing: -.035em; }
+.doc-splash .lead { font-size: 19px; color: #d8d8d8; margin: 0 0 14px; max-width: 52ch; }
+.byline { font: 600 12px var(--font-mono); color: #a9a9a9; margin: 0 0 22px; }
+.byline a:hover { color: #fff; }
+.links { display: flex; flex-wrap: wrap; gap: 14px; margin: 0; }
+.doc-splash .btn { color: var(--paper); }
+.doc-art { position: relative; aspect-ratio: 16 / 10; border: var(--bw) solid var(--paper); overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% 88%, 92% 100%, 0 100%); }
+.doc-art .stamp { top: 18px; right: 18px; }
+.doc { width: min(820px, 100% - 32px); margin: 0 auto; padding: 48px 0 24px; }
+.private { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 0 0 28px; padding: 12px 16px; border: 3px dashed var(--ink); background: #fff; font-size: 15px; }
+.private span { font: 700 12px var(--font-mono); letter-spacing: .08em; color: var(--red); }
+.doc .flowline { margin-bottom: 36px; }
+.doc .flowline li { background: var(--ink); color: var(--paper); }
+.prose h2, .doc section h2 { margin: 44px 0 14px; font: 900 clamp(26px, 3.4vw, 34px)/1.1 var(--font-display); letter-spacing: -.01em; }
+.prose h2::before, .doc section h2::before { content: ''; display: inline-block; width: 14px; height: 14px; margin-right: 12px; background: var(--red); transform: skew(-12deg); vertical-align: .1em; }
+.prose p, .prose li { font-size: 17.5px; color: #222; }
+.prose ul, .prose ol { padding-left: 22px; }
+.prose li { margin: 6px 0; }
+.prose li::marker { color: var(--red); }
+.prose a { color: var(--red-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.prose code { font: .88em var(--font-mono); background: var(--paper-2); padding: 1px 6px; }
+.prose pre { background: var(--ink); color: var(--paper); border: var(--bw) solid var(--ink); box-shadow: 6px 6px 0 var(--red); padding: 18px; overflow-x: auto; font: 13.5px/1.55 var(--font-mono); }
+.prose pre code { background: none; padding: 0; }
+.prose blockquote { margin: 20px 0; padding: 14px 20px; border: 3px solid var(--ink); border-radius: 40px / 30px; background: #fff; font: 700 18px/1.4 var(--font-display); }
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 56px; }
+.pager a { display: grid; gap: 2px; padding: 16px 18px; border: var(--bw) solid var(--ink); background: #fff; font: 800 20px var(--font-display); box-shadow: 6px 6px 0 var(--ink); transition: translate .2s var(--pop), box-shadow .2s; }
+.pager a:last-child { text-align: right; }
+.pager a:hover { translate: -3px -3px; box-shadow: 9px 9px 0 var(--red); }
+.pager small { font: 700 11px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: #666; }
+.doc .chips li { background: #fff; }
+.manga .foot { margin-top: 56px; }
+@media (max-width: 860px) { .doc-splash-grid { grid-template-columns: 1fr; } .pager { grid-template-columns: 1fr; } .pager a:last-child { text-align: left; } }
