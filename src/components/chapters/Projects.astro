@@ -5,7 +5,7 @@ import MangaArt from '../manga/MangaArt.astro';
 import Sticker from '../manga/Sticker.astro';
 import { projects, person } from '../../data/portfolio';
 import { logos } from '../../data/logos';
-import { ArrowUpRight, Terminal, Activity, MapPin } from 'lucide-static';
+import { ArrowUpRight, Terminal, Activity, MapPin, Gamepad2 } from 'lucide-static';
 import osShot from '../../assets/projects/portfolioos.png';
 
 const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/projects/*.{png,jpg,webp}', { eager: true });
@@ -23,7 +23,7 @@ const list = projects.filter(p => !p.private);
     <div class="chap-head" data-reveal>
       <span class="chap-no">Chapter 03</span>
       <h2 id="projects-h">Main <em>quests</em></h2>
-      <p>Things I built in the open. Hover a screen to bring it to colour.</p>
+      <p>Explore the code, read a case study or try a project with sample data.</p>
       <Sticker name="chibi-debug" width={380} reveal="right" />
     </div>
 
@@ -41,7 +41,7 @@ const list = projects.filter(p => !p.private);
             <h3 id={`p-${p.slug}`}><a href={`/projects/${p.slug}/`}>{p.name}<Fragment set:html={icon(ArrowUpRight, 40)} /></a></h3>
             {p.team && <span class="team">Team project · my part: {p.context.split('/ ')[1]?.toLowerCase()}</span>}
             <p>{p.description}</p>
-            <ol class="flowline" aria-label="How it works">{p.flow.map(s => <li>{s}</li>)}</ol>
+            <ol class="flowline" aria-label="How it works">{p.flow.map((s, step) => <li style={`--step:${step}`}>{s}</li>)}</ol>
             <ul class="chips" aria-label="Stack">{p.stack.slice(0, 6).map(t => <li>{logos[t] && <img src={`/logos/${logos[t]}.svg`} alt="" width="18" height="18" loading="lazy" />}{t}</li>)}</ul>
             <div class="p-links">
               <a class="btn red" href={`/projects/${p.slug}/`}><span>Case study</span></a>
@@ -59,6 +59,9 @@ const list = projects.filter(p => !p.private);
               </div>
               <span class="sparkle" aria-hidden="true"></span>
             </div>
+            <button type="button" class="demo-launch" data-demo={p.slug} aria-haspopup="dialog" aria-label={`Try the ${p.name} demo`}>
+              <Fragment set:html={icon(Gamepad2, 22)} /> Try demo
+            </button>
           </div>
           <Sticker name={m.art ?? ''} text={m.sfx} class="sfx small" style={`--r:${light ? 8 : -10}deg;--w:190px`} width={300} />
         </article>

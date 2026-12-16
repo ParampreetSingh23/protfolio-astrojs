@@ -1,0 +1,97 @@
+---
+import { ArrowUpRight, RotateCcw, X } from 'lucide-static';
+import { projects } from '../../data/portfolio';
+import MangaArt from './MangaArt.astro';
+
+const demos = ['tisiops', 'hims', 'civicpulse'].map(slug => projects.find(p => p.slug === slug && !p.private)!);
+---
+<dialog class="reader demos" id="demos" aria-label="Interactive project demos">
+  <div class="demo-nav">
+    <div role="group" aria-label="Choose a project">
+      {demos.map((p, i) => (
+        <button type="button" data-switch={p.slug} aria-controls={`demo-${p.slug}`} aria-pressed="false">
+          <span>0{i + 1}</span> {p.name}
+        </button>
+      ))}
+    </div>
+    <button type="button" class="reader-close" data-close aria-label="Close demos" set:html={X} />
+  </div>
+  {demos.map((p, i) => (
+    <section hidden id={`demo-${p.slug}`} class="demo-page" aria-labelledby={`demo-title-${p.slug}`}>
+      <div class="demo-poster">
+        <MangaArt name={`kv-${p.slug}`} alt="" widths={[480, 800]} sizes="(max-width: 760px) 100vw, 800px" />
+        {p.slug !== 'civicpulse' && <b class="demo-stamp" aria-hidden="true">{p.slug === 'tisiops' ? 'Verified' : 'Released'}</b>}
+        <div>
+          <span>Side quest / 0{i + 1}</span>
+          <h2 id={`demo-title-${p.slug}`}>{p.name}</h2>
+          <a href={`/projects/${p.slug}/`}>Read case study <Fragment set:html={ArrowUpRight} /></a>
+        </div>
+      </div>
+      <div class="demo-play paper-grain">
+        <div class="demo-caption">
+          <span>Simulation · Sample data</span>
+          <button type="button" data-reset><Fragment set:html={RotateCcw} /> Reset</button>
+        </div>
+        {p.slug === 'tisiops' && <>
+          <h3>Ship to staging</h3>
+          <p>Pick a service and review the plan. The worker can only run a change you approve.</p>
+          <div class="demo-options" role="group" aria-label="Service">
+            <button type="button" data-service="api" aria-pressed="true">API</button>
+            <button type="button" data-service="worker" aria-pressed="false">Queue worker</button>
+          </div>
+          <div class="plan">
+            <div><span>Target</span> staging / AWS EC2</div>
+            <div><span>Image</span> <b data-image>api:v2</b></div>
+            <ol aria-label="Deployment pipeline">{p.flow.map(step => <li>{step}</li>)}</ol>
+          </div>
+          <p class="demo-status" role="status">Ready to check the plan. Production stays untouched.</p>
+          <button type="button" class="demo-action" data-deploy>Validate plan</button>
+        </>}
+        {p.slug === 'hims' && <>
+          <h3>Free up bed 12</h3>
+          <p>Try discharging a demo patient with an open bill. Then settle the balance and watch the bed change status.</p>
+          <dl class="bill">
+            <div><dt>Bed 12</dt><dd data-bed>Occupied</dd></div>
+            <div><dt>Paid</dt><dd data-paid>₹0</dd></div>
+            <div><dt>Due</dt><dd data-due>₹1,500</dd></div>
+          </dl>
+          <div class="demo-options" role="group" aria-label="Record a sample payment">
+            <button type="button" data-partial>Pay ₹500</button>
+            <button type="button" data-settle>Pay balance</button>
+          </div>
+          <p class="demo-status" role="status">The bed is reserved until discharge is confirmed.</p>
+          <button type="button" class="demo-action" data-discharge>Confirm discharge</button>
+        </>}
+        {p.slug === 'civicpulse' && <>
+          <h3>Alert the field team</h3>
+          <p>I built the assignment emails for this team project. Pick an issue and preview the alert in either language.</p>
+          <div class="demo-options">
+            <select aria-label="Reported issue" data-issue>
+              <option value="pothole">Pothole</option>
+              <option value="light">Broken streetlight</option>
+              <option value="bin">Overflowing bin</option>
+            </select>
+            <div role="group" aria-label="Email language">
+              <button type="button" data-language="en" aria-pressed="true">EN</button>
+              <button type="button" data-language="hi" lang="hi" aria-pressed="false">हिन्दी</button>
+            </div>
+          </div>
+          <div class="mail-preview" aria-live="polite">
+            <small>Email preview</small>
+            <b data-subject></b>
+            <p data-message></p>
+          </div>
+        </>}
+        <div class="demo-bottom">
+          <a href="/#contact" data-contact>Get in touch</a>
+          <button type="button" data-next={demos[(i + 1) % demos.length].slug}>Next demo →</button>
+        </div>
+      </div>
+    </section>
+  ))}
+</dialog>
+
+<script>
+  import { initDemos } from '../../scripts/manga/demos';
+  initDemos();
+</script>

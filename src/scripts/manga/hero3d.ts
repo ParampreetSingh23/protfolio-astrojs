@@ -89,19 +89,27 @@ export function mountHero(canvas: HTMLCanvasElement) {
   laptop.scale.setScalar(0.72);
   if (!sceneArt && canvas.dataset.nolaptop !== '1') props.add(laptop);
 
-  // Shipping containers (cubes) and clouds.
-  const cubes: THREE.Mesh[] = [];
-  const cubeGeo = new THREE.BoxGeometry(0.55, 0.38, 0.38);
-  [[0.4, 3.0, -1], [3.4, 3.1, -2], [-0.2, -3.6, -0.5], [5.2, -1.2, -3], [-5.6, 3.4, -4]].forEach(([x, y, z], i) => {
-    const m = new THREE.Mesh(cubeGeo, toon(i % 2 ? 0x9a9a9a : 0xf2f2f2));
-    m.position.set(sceneArt ? -Math.abs(x) - 1 : x, y, z);
-    m.rotation.set(i, i * 0.7, 0);
-    cubes.push(m);
-    props.add(m);
-  });
+  // A floating </> built from five strokes, behind the cover lettering.
+  const glyph = new THREE.Group();
+  const stroke = new THREE.BoxGeometry(0.085, 0.34, 0.1);
+  const paper = toon(0xf4f1ea), red = toon(0xd7192a);
+  for (const side of [-1, 1]) {
+    for (const end of [-1, 1]) {
+      const line = new THREE.Mesh(stroke, paper);
+      line.rotation.z = side * end * 0.84;
+      line.position.set(side * 0.4, end * 0.1, 0);
+      glyph.add(line);
+    }
+  }
+  const slash = new THREE.Mesh(stroke, red);
+  slash.scale.y = 2;
+  slash.rotation.z = -0.34;
+  glyph.add(slash);
+  glyph.position.set(-1.4, 3.05, -2);
+  if (!sceneArt) props.add(glyph);
   const clouds: THREE.Group[] = [];
   const puff = new THREE.SphereGeometry(1, 18, 12);
-  [[1.6, 4.2, -4, 1], [6.4, 2.6, -5, 1.3], [-6.4, 4.6, -7, 1.5]].forEach(([x, y, z, s]) => {
+  [[5.8, 2.7, -5, 1.05], [-6.4, 4.6, -7, 1.5]].forEach(([x, y, z, s]) => {
     const c = new THREE.Group();
     [[0, 0, 0.55], [0.6, 0.12, 0.45], [-0.6, 0.05, 0.42], [0.25, 0.35, 0.4]].forEach(([px, py, r]) => {
       const m = new THREE.Mesh(puff, toon(0xffffff));
@@ -164,7 +172,8 @@ export function mountHero(canvas: HTMLCanvasElement) {
     camera.lookAt(0, -scrollK * 0.8, -3);
     laptop.position.y = -3.0 + Math.sin(t * 0.9) * 0.1;
     laptop.rotation.y = -0.35 + Math.sin(t * 0.4) * 0.08;
-    cubes.forEach((c, i) => { c.rotation.x += (0.003 + i * 0.0006) * step; c.rotation.y += 0.004 * step; c.position.y += Math.sin(t + i) * 0.0015 * step; });
+    glyph.rotation.set(0.12, Math.sin(t * 0.8) * 0.5, 0.23);
+    glyph.position.y = 3.05 + Math.sin(t) * 0.12;
     clouds.forEach((c, i) => { c.position.x += 0.0025 * step * (i % 2 ? -1 : 1); const maxX = sceneArt ? 1 : 9; if (c.position.x > maxX) c.position.x = -9; if (c.position.x < -9) c.position.x = maxX; });
     (stars.material as THREE.PointsMaterial).opacity = 0.65 + Math.sin(t * 2) * 0.2;
     const n = Math.floor(t * 1.2) % (lines.length + 4);
@@ -174,13 +183,14 @@ export function mountHero(canvas: HTMLCanvasElement) {
   const setRunning = () => {
     const enabled = ready && motion.matches;
     cover.classList.toggle('has-3d', enabled && planes.length > 0);
-    const should = enabled && visible && !document.hidden;
+    const should = enabled && visible && !document.hidden && !document.querySelector('dialog[open]');
     if (should && !raf) raf = requestAnimationFrame(tick);
     if (!should && raf) { cancelAnimationFrame(raf); raf = 0; }
   };
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; setRunning(); }).observe(canvas);
   document.addEventListener('visibilitychange', setRunning);
   motion.addEventListener('change', setRunning);
+  document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('toggle', setRunning));
 
   art.then(() => {
     resize();
