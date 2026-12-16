@@ -1,6 +1,8 @@
-# Parampreet Singh — PortfolioOS
+# Parampreet Singh — Manga portfolio
 
-Portfolio that boots like a Linux machine. Visitors land on a desktop with files and `.sh` scripts. Double-click (or tap) them, or type commands into the terminal. `./github.sh` opens a live GitHub profile in a built-in mini browser.
+The Astro home page at `/` tells my story in seven manga chapters. Read about my work at Rabbitt AI, explore three public projects, or flip the skill cards to see where I used each technology.
+
+Choose **Enter the terminal** to open PortfolioOS at `/os/`. On this Linux-style desktop you can open files, run shell scripts, and type `./github.sh` to browse my GitHub profile.
 
 Live: https://portfolio.parampreetsingh.dev
 
@@ -19,24 +21,26 @@ npm run deploy     # build + wrangler deploy (Cloudflare Workers)
 
 ## How it fits together
 
-| Path | What it is |
+| Path | What it does |
 | --- | --- |
-| `src/data/portfolio.ts` | **Single source of truth**: identity, experience, projects (`flow`, `points`, `stack`, `live`, `repo`), skills, `updated` date. |
-| `src/scripts/terminal.ts` | Pure command engine: virtual filesystem (`~/Desktop`, `~/Desktop/projects`), `.sh` scripts, `ls/cd/cat/open/neofetch…`. Returns text plus an action (open browser/files/editor/project). Tested in `tests/terminal.test.mjs`. |
-| `src/scripts/os.ts` | Desktop UI: boot log, window manager (drag, focus, min/max, dock), terminal window, mini browser (GitHub via public API, LinkedIn card, iframes), file manager, text editor, project app, right-click menu, wallpaper themes, synthesized sounds. |
-| `src/scripts/icons.ts` | Lucide icons used by the desktop. |
-| `src/pages/index.astro` | Desktop markup and a plain-HTML `#readme` summary for crawlers and screen readers (shown when JS is off). |
-| `src/pages/projects/*.mdx` + `src/layouts/ProjectLayout.astro` | Crawlable case-study pages, one per project slug. |
-| `src/pages/{robots.txt,sitemap.xml,llms.txt,llms-full.txt}.ts` | Generated at build time from `portfolio.ts`. |
-| `src/layouts/Layout.astro` | `<head>`: canonical, Open Graph/Twitter, JSON-LD graph (Person, WebSite, plus per-page nodes). |
-| `src/styles/` | `base.css` (tokens, fonts, reset), `os.css` (desktop), `doc.css` (project pages). |
-| `public/` | Fonts, logos, `resume.pdf`, `og-image.png` (rendered from `og-image.svg`). |
+| `src/pages/index.astro` | Assembles the manga home page at `/` and links the chapter navigation to each section. |
+| `src/components/chapters/` | Contains Cover, Origin, Arc, Projects, Arsenal, TrainingLog and Finale, in reading order. |
+| `src/data/portfolio.ts` | Supplies the shared profile, projects, skills, experience and dates. Private case studies use the codenames Ledger, Arena and Beacon. |
+| `src/scripts/manga/` | `motion.ts` handles chapter reveals, counters, card flips and scroll progress. It loads the Three.js scene in `hero3d.ts` on supported desktops. |
+| `src/assets/manga/` | Holds illustrations and stickers. Drop in a file with the expected name to replace its placeholder on the next build. |
+| `src/components/manga/` | `MangaArt.astro` and `Sticker.astro` discover files with `import.meta.glob`. Missing art gets a labelled panel. Missing stickers fall back to lettering when text is supplied, or disappear. |
+| `src/pages/os.astro` | Renders PortfolioOS at `/os/` and a plain HTML summary for visitors without JavaScript. |
+| `src/scripts/os.ts`, `icons.ts`, `terminal.ts` | Power the desktop, icons, virtual filesystem and terminal commands. The command tests live in `tests/terminal.test.mjs`. |
+| `src/pages/projects/*.mdx` and `src/layouts/ProjectLayout.astro` | Render each case study at `/projects/<slug>/`. |
+| `src/layouts/Layout.astro` | Sets canonical URLs, social previews and structured data. |
+| `src/pages/{robots.txt,sitemap.xml,llms.txt,llms-full.txt}.ts` | Generate crawler instructions, the sitemap and plain text portfolio summaries at build time. |
+| `src/styles/` | `manga.css` defines the ink, paper and red palette and chapter layouts. `doc.css` styles case studies. `base.css` and `os.css` style the desktop. |
+| `public/` | Serves fonts, logos, icons and the social preview directly. |
 
 ## Editing content
 
 - **Change a fact or add a project:** edit `src/data/portfolio.ts` and bump `updated`. The desktop, terminal, sitemap, `llms*.txt` and JSON-LD all follow. A new project also needs `src/pages/projects/<slug>.mdx`.
 - **Add a desktop script:** add an entry to `scripts` in `src/scripts/terminal.ts`. It appears on the desktop automatically. Add a test line.
-- **Resume:** replace `public/resume.pdf`.
 - **Social preview:** edit `public/og-image.svg`, then re-render it to a 1200×630 PNG with any headless Chromium.
 
 ## Notes

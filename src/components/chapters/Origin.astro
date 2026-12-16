@@ -1,0 +1,31 @@
+---
+import MangaArt from '../manga/MangaArt.astro';
+import Sticker from '../manga/Sticker.astro';
+import { person } from '../../data/portfolio';
+const koma = [
+  { art: 'origin-1', step: '01 · Punjab', text: 'It starts in a small town in Punjab, with a computer and too many questions.', alt: 'Young Parampreet at a computer at night in Punjab' },
+  { art: 'origin-2', step: '02 · The grind', text: '350+ algorithm problems later, the patterns start to click.', alt: 'Parampreet solving problems late at night, surrounded by notebooks' },
+  { art: 'origin-3', step: '03 · The cloud', text: 'Java, Python, TypeScript. Then Docker, Terraform and AWS.', alt: 'Parampreet orchestrating floating cloud servers and containers' },
+  { art: 'origin-4', step: '04 · Ship it', text: 'Now: shipping systems that real people use every day.', alt: 'Parampreet pressing a big red deploy button while users cheer' },
+];
+---
+<section class="spread paper-grain" id="origin" data-chapter="Origin" aria-labelledby="origin-h">
+  <div class="wrap">
+    <div class="chap-head" data-reveal>
+      <span class="chap-no">Chapter 01</span>
+      <h2 id="origin-h">Origin <em>story</em></h2>
+    </div>
+    <div class="yonkoma">
+      {koma.map((k, i) => (
+        <figure class="koma" data-reveal={i % 2 ? 'right' : 'left'} style={`--d:${i}`}>
+          <div class="k-art"><MangaArt name={k.art} alt={k.alt} label={k.step} widths={[360, 600, 900]} sizes="(max-width: 520px) 100vw, (max-width: 980px) 50vw, 300px" /></div>
+          <figcaption><b>{k.step}</b>{k.text}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="bio" data-reveal>
+      <div style="display:grid;justify-items:center;gap:18px"><span class="bubble right" style="--tail-x:30%">Hi, I'm Parampreet!</span><Sticker name="chibi-thinking" class="chibi" width={340} /></div>
+      <p>{person.summary}</p>
+    </div>
+  </div>
+</section>

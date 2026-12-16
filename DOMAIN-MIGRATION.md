@@ -66,14 +66,14 @@ Dashboard → zone **parampreetsingh.dev** → **Rules → Redirect Rules → Cr
 Redirect Rules run *before* the Worker. The apex stays attached to the Worker only so it keeps a DNS record and certificate, and the rule answers first. Verify:
 
 ```bash
-curl -sI https://parampreetsingh.dev/projects/drip/ | grep -iE "^HTTP|^location"
+curl -sI https://parampreetsingh.dev/projects/arena/ | grep -iE "^HTTP|^location"
 ```
 
 ```bash
 curl -sI https://www.parampreetsingh.dev/ | grep -iE "^HTTP|^location"
 ```
 
-Expect `301` with `location: https://portfolio.parampreetsingh.dev/projects/drip/` (and `/` for the second command). There should be one hop, no chains.
+Expect `301` with `location: https://portfolio.parampreetsingh.dev/projects/arena/` (and `/` for the second command). There should be one hop, no chains.
 
 ## 4. Don't let Cloudflare block AI crawlers (GEO)
 
@@ -108,12 +108,11 @@ Search engines and AI models trust a page more when other places link to it.
   ```
 
 - **LinkedIn:** Contact info → Website. Also add it to **Featured**.
-- **Resume PDF:** add `portfolio.parampreetsingh.dev` to the header line, then replace `public/resume.pdf`.
-- **Project READMEs** (TisiOps, CampusBarter): link back to their case-study pages, e.g. `https://portfolio.parampreetsingh.dev/projects/tisiops/`.
+- **Project READMEs** (TisiOps, HIMS, CivicPulse): link back to their case-study pages, e.g. `https://portfolio.parampreetsingh.dev/projects/tisiops/`.
 
 ## 8. Check the result
 
-- Rich Results Test (`https://search.google.com/test/rich-results`): run it on `/` and `/projects/tally/`. It should detect Person, ProfilePage, BreadcrumbList and Article.
+- Rich Results Test (`https://search.google.com/test/rich-results`): run it on `/` and `/projects/ledger/`. It should detect Person, ProfilePage, BreadcrumbList and Article.
 - LinkedIn Post Inspector (`https://www.linkedin.com/post-inspector/`): paste the new URL. This refreshes the cached preview image.
 - Open `/robots.txt`, `/sitemap.xml`, `/llms.txt` and `/llms-full.txt` on the new host.
 

@@ -1,11 +1,13 @@
 ---
 import { person, experience, skillGroups, updated } from '../data/portfolio';
-interface Props { title?: string; description?: string; type?: 'website' | 'article'; schema?: Record<string, unknown>[]; }
+interface Props { title?: string; description?: string; type?: 'website' | 'article'; schema?: Record<string, unknown>[]; preloadMono?: boolean; bodyClass?: string; }
 const {
   title = 'Parampreet Singh — Software Developer | Full-Stack, Node.js, Next.js, AWS',
-  description = 'Parampreet Singh is a full-stack software developer (TypeScript, Node.js, Next.js, AWS) and Software Developer Intern at Rabbitt AI. Explore projects through a Linux-style desktop portfolio.',
+  description = 'Parampreet Singh is a full-stack software developer (TypeScript, Node.js, Next.js, AWS) and Software Developer Intern at Rabbitt AI. Read his portfolio as a manga: projects, cloud work and the stack behind them.',
   type = 'website',
   schema = [],
+  preloadMono = false,
+  bodyClass,
 } = Astro.props;
 const site = person.site;
 const canonical = new URL(Astro.url.pathname, site).href;
@@ -33,7 +35,7 @@ const graph = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0B0B0A" />
+    <meta name="theme-color" content="#0A0A0A" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={person.name} />
@@ -50,17 +52,20 @@ const graph = {
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Parampreet Singh — Software Developer. A Linux desktop portfolio." />
+    <meta property="og:image:alt" content="Parampreet Singh — Software Developer. A manga-style portfolio." />
     {type === 'article' && <meta property="article:modified_time" content={updated} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {preloadMono
+      ? <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+      : <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />}
     <script type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
   </head>
-  <body>
+  <body class={bodyClass}>
     <slot />
   </body>
 </html>

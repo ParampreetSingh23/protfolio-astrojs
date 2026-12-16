@@ -1,0 +1,18 @@
+---
+/**
+ * Generated manga artwork. Drop files into src/assets/manga/ named exactly as `name`
+ * (png, jpg or webp). Until a file exists, a screentone placeholder panel is shown.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props { name: string; alt: string; label?: string; class?: string; eager?: boolean; widths?: number[]; sizes?: string; }
+const { name, alt, label, class: cls, eager = false, widths = [480, 800, 1200, 1600], sizes = '(max-width: 980px) 100vw, 50vw' } = Astro.props;
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/manga/*.{png,jpg,jpeg,webp}', { eager: true });
+const hit = Object.entries(files).find(([p]) => p.split('/').pop()!.replace(/\.\w+$/, '') === name)?.[1].default;
+const usable = hit ? widths.filter(w => w <= hit.width) : [];
+---
+{hit
+  ? <Image src={hit} alt={alt} class:list={['art', cls]} widths={usable.length ? usable : [hit.width]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} format="webp" quality={82} />
+  : <div class:list={['art-ph', cls]} role="img" aria-label={alt}><span>{label ?? alt}</span><code>src/assets/manga/{name}.png</code></div>}

@@ -1,7 +1,8 @@
 ---
 import Layout from './Layout.astro';
-import '../styles/base.css';
+import '../styles/manga.css';
 import '../styles/doc.css';
+import MangaArt from '../components/manga/MangaArt.astro';
 import { person, projects, updated } from '../data/portfolio';
 import { logos } from '../data/logos';
 interface Props { frontmatter: { slug: string; title: string; description: string; }; }
@@ -28,35 +29,48 @@ const schema = [
     { '@type': 'ListItem', position: 3, name: project.name, item: url },
   ] },
 ];
-const plated = ['aws', 'nextjs-icon', 'prisma', 'express', 'github-icon'];
 ---
-<Layout title={`${project.name} — ${frontmatter.title} | ${person.name}`} description={frontmatter.description} type="article" schema={schema}>
+<Layout title={`${project.name} — ${frontmatter.title} | ${person.name}`} description={frontmatter.description} type="article" schema={schema} bodyClass="manga">
   <header class="doc-bar">
-    <a href="/">← <span class="u">parampreet@portfolio</span>:<span class="p">~/Desktop/projects</span>$ cat {project.slug}.md</a>
+    <a class="mark" href="/"><b>PS</b><span>Vol. 01</span></a>
+    <a href="/#projects">← All chapters</a>
   </header>
+  <section class="doc-splash">
+    <div class="wrap doc-splash-grid">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Portfolio</a> / <a href={project.private ? '/#arc' : '/#projects'}>Projects</a> / <span aria-current="page">{project.name}</span></nav>
+        <span class="tag">{project.type}</span>
+        <h1>{project.name}</h1>
+        <p class="lead">{frontmatter.description}</p>
+        <p class="byline">{project.context} · By <a href="/" rel="author">{person.name}</a> · Updated <time datetime={updated}>{new Date(updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</time></p>
+        {(project.live || project.repo) && <p class="links">
+          {project.live && <a class="btn red" href={project.live} rel="noopener"><span>Live demo ↗</span></a>}
+          {project.repo && <a class="btn" href={project.repo} rel="noopener"><span>Source code ↗</span></a>}
+        </p>}
+      </div>
+      <div class="doc-art">
+        {project.private
+          ? <MangaArt name="kv-classified" alt="A classified case file with redaction bars and a red stamp" label="Classified case file" eager />
+          : <MangaArt name={`kv-${project.slug}`} alt={`Manga illustration for ${project.name}`} label={`${project.name} key art`} eager />}
+        {project.private && <span class="stamp" aria-hidden="true">NDA</span>}
+      </div>
+    </div>
+  </section>
   <main class="doc">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Portfolio</a> / <a href="/#readme">Projects</a> / <span aria-current="page">{project.name}</span></nav>
-    <span class="eyebrow">{project.type} · {project.context}</span>
-    <h1>{project.name}</h1>
-    <p class="lead">{frontmatter.description}</p>
-    <p class="byline">By <a href="/" rel="author">{person.name}</a> · Updated <time datetime={updated}>{new Date(updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</time></p>
     {project.private && <p class="private" role="note"><span>🔒 PRIVATE</span>Built under NDA. The real project and client names are withheld, and there is no public demo or source code.</p>}
-    {(project.live || project.repo) && <p class="links">
-      {project.live && <a class="btn primary" href={project.live} rel="noopener">Live demo ↗</a>}
-      {project.repo && <a class="btn" href={project.repo} rel="noopener">Source code ↗</a>}
-    </p>}
-    <ol class="flow" aria-label="How it flows">{project.flow.map(s => <li>{s}</li>)}</ol>
+    <ol class="flowline" aria-label="How it flows">{project.flow.map(s => <li>{s}</li>)}</ol>
     <article class="prose"><slot /></article>
     <section>
       <h2>Tech stack</h2>
-      <ul class="chips">{project.stack.map(t => <li>{logos[t] && <img src={`/logos/${logos[t]}.svg`} alt="" width="16" height="16" loading="lazy" class={plated.includes(logos[t]) ? 'plate' : undefined} />}{t}</li>)}</ul>
+      <ul class="chips">{project.stack.map(t => <li>{logos[t] && <img src={`/logos/${logos[t]}.svg`} alt="" width="18" height="18" loading="lazy" />}{t}</li>)}</ul>
     </section>
     <nav class="pager" aria-label="More projects">
-      <a href={`/projects/${prev.slug}/`}>← {prev.name}</a>
-      <a href={`/projects/${next.slug}/`}>{next.name} →</a>
+      <a href={`/projects/${prev.slug}/`}><small>Previous chapter</small>← {prev.name}</a>
+      <a href={`/projects/${next.slug}/`}><small>Next chapter</small>{next.name} →</a>
     </nav>
   </main>
-  <footer class="doc-foot">
-    <a href="/">Open the desktop portfolio</a> · <a href={`mailto:${person.email}`}>{person.email}</a> · <a href={person.github} rel="me">GitHub</a> · <a href={person.linkedin} rel="me">LinkedIn</a>
+  <footer class="foot">
+    <span><a href="/">← Back to Vol. 01</a> · <a href="/os/">PortfolioOS</a></span>
+    <span><a href={`mailto:${person.email}`}>{person.email}</a> · <a href={person.github} rel="me">GitHub</a> · <a href={person.linkedin} rel="me">LinkedIn</a></span>
   </footer>
 </Layout>

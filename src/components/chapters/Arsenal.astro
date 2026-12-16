@@ -1,0 +1,46 @@
+---
+import { skillGroups, projects } from '../../data/portfolio';
+import { logos } from '../../data/logos';
+import Sticker from '../manga/Sticker.astro';
+
+const norm = (s: string) => s.toLowerCase().replace(/\s*\(.*\)/, '').replace(/^aws /, '').trim();
+const groups = skillGroups.map(g => {
+  const items = g.items.split(' / ');
+  const keys = items.map(norm);
+  const used = projects.filter(p => p.stack.some(t => keys.some(k => norm(t) === k || norm(t).startsWith(k + ' ') || (k === 'aws' && /^(aws|ec2|ecs|s3|sns|rds)/i.test(t)))));
+  const icons = [...new Set(items.map(i => logos[i.replace(/\s*\(.*\)/, '')]).filter(Boolean))].slice(0, 6);
+  return { ...g, items, icons, used: used.map(p => p.name.replace('Project ', '')) };
+});
+---
+<section class="spread paper-grain" id="arsenal" data-chapter="Arsenal" aria-labelledby="arsenal-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="chap-head" data-reveal>
+      <span class="chap-no">Chapter 04</span>
+      <h2 id="arsenal-h">The <em>arsenal</em></h2>
+      <p>Flip a card to see where each part of the stack was used.</p>
+      <Sticker name="sfx-build" width={300} style="--r:8deg" />
+    </div>
+    <div class="cards">
+      {groups.map((g, i) => (
+        <button class="card" type="button" aria-pressed="false" data-reveal style={`--d:${i % 4}`} aria-label={`${g.name}: ${g.items.join(', ')}. ${g.used.length ? `Used in ${g.used.join(', ')}.` : ''}`}>
+          <span class="card-in" aria-hidden="true">
+            <span class="face front">
+              <span class="no">CARD {String(i + 1).padStart(2, '0')} / {String(groups.length).padStart(2, '0')}</span>
+              <h3>{g.name}</h3>
+              {g.icons.length > 0 && <span class="logos">{g.icons.map(l => <img src={`/logos/${l}.svg`} alt="" width="34" height="34" loading="lazy" />)}</span>}
+              <p>{g.items.join(' · ')}</p>
+              <span class="hint">TAP TO FLIP ↻</span>
+              <span class="tone-strip tone"></span>
+            </span>
+            <span class="face back">
+              <b>{g.used.length ? 'Used in' : 'Where it shows up'}</b>
+              {g.used.length
+                ? <ul>{g.used.slice(0, 6).map(u => <li>{u}</li>)}</ul>
+                : <p style="margin-top:8px">Interview prep, coursework and every project's foundations: {g.items.slice(0, 4).join(', ')}.</p>}
+            </span>
+          </span>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>

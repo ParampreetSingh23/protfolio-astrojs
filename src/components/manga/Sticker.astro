@@ -1,0 +1,13 @@
+---
+/** Transparent sticker/SFX art from src/assets/manga. Falls back to CSS lettering (or nothing) when the file is missing. */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props { name: string; text?: string; class?: string; style?: string; width?: number; reveal?: string; alt?: string; }
+const { name, text, class: cls, style, width = 220, reveal = 'pop', alt = '' } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/manga/*.{png,webp}', { eager: true });
+const hit = Object.entries(files).find(([p]) => p.split('/').pop()!.replace(/\.\w+$/, '') === name)?.[1].default;
+---
+{hit
+  ? <Image src={hit} alt={alt} class:list={['sticker', cls]} style={style} width={Math.min(width, hit.width)} densities={[1, 2]} format="webp" quality={85} loading="lazy" data-reveal={reveal} aria-hidden={alt ? undefined : 'true'} />
+  : text && <span class:list={['sfx', cls]} style={style} data-reveal={reveal} aria-hidden="true">{text}</span>}

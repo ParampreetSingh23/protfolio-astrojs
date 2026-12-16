@@ -361,7 +361,7 @@ function linkedinPage(page: HTMLElement) {
 }
 
 function homePage(page: HTMLElement, go: (u: string) => void) {
-  const links: [string, string][] = [['GitHub', person.github], ['LinkedIn', person.linkedin], ['CampusBarter (live)', 'https://campusbarter.onrender.com']];
+  const links: [string, string][] = [['GitHub', person.github], ['LinkedIn', person.linkedin], ['HIMS (live demo)', 'https://hims-parampreet-demo.vercel.app/login']];
   page.append(h('div', { class: 'br-home' }, h('h2', {}, 'parampreet.dev'), h('p', {}, 'Bookmarks'),
     h('div', { class: 'br-marks' }, ...links.map(([label, url]) => { const b = h('button', {}, label); b.addEventListener('click', () => go(url)); return b; }))));
 }
