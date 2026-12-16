@@ -1,6 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import '../styles/manga.css';
+import '../styles/reader.css';
+import ProjectDemos from '../components/manga/ProjectDemos.astro';
+import { List, X } from 'lucide-static';
 import Cover from '../components/chapters/Cover.astro';
 import Origin from '../components/chapters/Origin.astro';
 import Arc from '../components/chapters/Arc.astro';
@@ -14,6 +17,7 @@ const schema = [
   { '@type': 'ProfilePage', '@id': `${person.site}/#profile`, url: `${person.site}/`, name: `${person.name} — Portfolio`, isPartOf: { '@id': `${person.site}/#website` }, mainEntity: { '@id': `${person.site}/#person` } },
   { '@type': 'ItemList', name: `Projects by ${person.name}`, itemListElement: projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${person.site}/projects/${p.slug}/`, name: p.name })) },
 ];
+const tools = [...new Set(projects.filter(p => !p.private).flatMap(p => p.stack))];
 const chapters = [
   ['cover', 'Cover'], ['origin', 'Origin'], ['arc', 'Rabbitt AI'], ['projects', 'Projects'], ['arsenal', 'Arsenal'], ['log', 'Training log'], ['contact', 'Contact'],
 ];
@@ -30,7 +34,10 @@ const chapters = [
       <a href="#projects">Projects</a>
       <a href="#arsenal">Stack</a>
       <a href="#contact">Contact</a>
-      <a href="/os/">&gt;_ OS</a>
+      <a class="os-shortcut" href="/os/" aria-label="Enter the terminal">&gt;_ OS</a>
+      <button type="button" class="index-open" aria-haspopup="dialog" aria-controls="chapter-index">
+        <span aria-hidden="true" set:html={List} /> Index
+      </button>
     </nav>
   </div>
 
@@ -38,7 +45,23 @@ const chapters = [
     {chapters.map(([id, label]) => <li><a href={`#${id}`}><span>{label}</span><i></i></a></li>)}
   </ol>
 
+  <dialog class="reader index-book paper-grain" id="chapter-index" aria-labelledby="index-title">
+    <div class="index-title">
+      <h2 id="index-title">Chapters</h2>
+      <button type="button" class="reader-close" data-close aria-label="Close index" set:html={X} />
+    </div>
+    <nav aria-label="Volume contents">
+      {chapters.map(([id, label], i) => (
+        <a href={`#${id}`}><span>{String(i).padStart(2, '0')}</span>{label}<b aria-hidden="true">↗</b></a>
+      ))}
+      <a href="/os/"><span>&gt;_</span>PortfolioOS<b aria-hidden="true">↗</b></a>
+    </nav>
+  </dialog>
+  <ProjectDemos />
   <Cover />
+  <div class="tech-strip" aria-hidden="true">
+    <div>{[...tools, ...tools].map(name => <span>{name}</span>)}</div>
+  </div>
   <main>
     <Origin />
     <Arc />
@@ -52,4 +75,16 @@ const chapters = [
 <script>
   import { initMotion } from '../scripts/manga/motion';
   initMotion();
+
+  const index = document.querySelector<HTMLDialogElement>('#chapter-index')!;
+  document.querySelector('.index-open')!.addEventListener('click', () => index.showModal());
+  document.querySelectorAll<HTMLDialogElement>('.reader').forEach(dialog => {
+    dialog.addEventListener('click', event => {
+      const target = event.target as Element;
+      if (target.closest('[data-close], a[href^="#"], [data-contact]')) dialog.close();
+      if (target !== dialog) return;
+      const r = dialog.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+    });
+  });
 </script>

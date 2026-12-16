@@ -47,6 +47,11 @@ function reveals() {
 }
 
 function chapterIndex() {
+  const bar = document.querySelector('.mbar')!;
+  new IntersectionObserver(([entry]) => {
+    bar.classList.toggle('reading', entry.boundingClientRect.top < 60);
+  }, { rootMargin: '-60px 0px 0px', threshold: 1 }).observe(document.querySelector('.vol-tag')!);
+
   const links = new Map($$<HTMLAnchorElement>('.chapters a').map(a => [a.hash.slice(1), a]));
   const io = new IntersectionObserver(entries => {
     for (const e of entries) {
